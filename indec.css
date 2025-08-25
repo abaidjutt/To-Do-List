@@ -1,0 +1,113 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #20c997, #4e73df);
+    }
+
+    .container {
+      background: #fff;
+      width: 400px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .input-area {
+      display: flex;
+      margin-bottom: 15px;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .input-area button {
+      margin-left: 10px;
+      padding: 10px 15px;
+      background: #4e73df;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .input-area button:hover {
+      background: #2e59d9;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    ul li {
+      background: #f8f9fc;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    ul li.completed {
+      text-decoration: line-through;
+      background: #d1e7dd;
+      color: #495057;
+    }
+
+    .actions button {
+      margin-left: 5px;
+      padding: 6px 10px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .actions .done {
+      background: #1cc88a;
+      color: #fff;
+    }
+
+    .actions .edit {
+      background: #f6c23e;
+      color: #fff;
+    }
+
+    .actions .delete {
+      background: #e74a3b;
+      color: #fff;
+    }
+
+    .actions .done:hover {
+      background: #17a673;
+    }
+
+    .actions .edit:hover {
+      background: #dda20a;
+    }
+
+    .actions .delete:hover {
+      background: #c0392b;
+    }

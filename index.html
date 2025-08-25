@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="indec.css">
+</head>
+<body>
+    <div class="container">
+    <h2>To-Do List</h2>
+    <div class="input-area">
+      <input type="text" id="taskInput" placeholder="Enter a new task...">
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+
+
+
+
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+
+    // Load tasks from localStorage on page load
+    window.onload = () => {
+      const storedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      storedTasks.forEach(task => createTaskElement(task.text, task.completed));
+    };
+
+    // Save tasks to localStorage
+    function saveTasks() {
+      const tasks = [];
+      document.querySelectorAll("#taskList li").forEach(li => {
+        tasks.push({
+          text: li.querySelector(".task-text").textContent,
+          completed: li.classList.contains("completed")
+        });
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    // Add Task
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      createTaskElement(taskText, false);
+      taskInput.value = "";
+      saveTasks();
+    }
+
+    // Create Task Element
+    function createTaskElement(taskText, isCompleted) {
+      const li = document.createElement("li");
+      if (isCompleted) li.classList.add("completed");
+
+      // Task text span
+      const span = document.createElement("span");
+      span.classList.add("task-text");
+      span.textContent = taskText;
+
+      // Actions container
+      const actions = document.createElement("div");
+      actions.classList.add("actions");
+
+      // Done button
+      const doneBtn = document.createElement("button");
+      doneBtn.textContent = "✔";
+      doneBtn.classList.add("done");
+      doneBtn.onclick = () => {
+        li.classList.toggle("completed");
+        saveTasks();
+      };
+
+      // Edit button
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "✎";
+      editBtn.classList.add("edit");
+      editBtn.onclick = () => {
+        const newTask = prompt("Edit task:", span.textContent);
+        if (newTask !== null && newTask.trim() !== "") {
+          span.textContent = newTask.trim();
+          saveTasks();
+        }
+      };
+
+      // Delete button
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "✖";
+      delBtn.classList.add("delete");
+      delBtn.onclick = () => {
+        li.remove();
+        saveTasks();
+      };
+
+      actions.appendChild(doneBtn);
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+
+      li.appendChild(span);
+      li.appendChild(actions);
+      taskList.appendChild(li);
+    }
+
+    // Press Enter to add task
+    taskInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") addTask();
+    });
+  </script>
+</body>
+</html>
